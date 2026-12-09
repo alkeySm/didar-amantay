@@ -27,4 +27,5 @@ Full-stack Kazakh-first literary portal and book management CMS for Kazakh novel
 - **Kazakh Default (`kk`) + 14-Language Switcher:** Qazaq, English, Français, Deutsch, Русский, 中文, 한국어, Türkçe, ქართული, Монгол, Oʻzbekcha, العربية (RTL), Саха тыла, Кыргызча.
 - **Books Catalog & Reader:** *«Гүлдер мен кітаптар»*, *«Пұт-кітап»* (2024), *«Майдақоңыр»* (2023), *«Қарқаралы басында»* (2010), *«Күзгі рандеву»* (2005), *«Қастерле мені»* (2000), and *«Post Scriptum»* (1996).
 - **All 11 Creative Genres:** Әңгіме-новеллалар, Повестер, Романдар, Пьесалар, Көсемсөз, Эсселер, Өлеңдер, Киносценарийлер, Көркем фильмдері, Деректі фильмдері, Телехабарлар.
+- **Facebook Posts Feed (`#facebook`):** Curated & live-managed Facebook notes and essays with topic filtering, expandable reading, optional post embeds, and Admin CMS import/CRUD.
 - **Admin CMS (`/admin`):** Default login `admin` / `didar2026` (override via `ADMIN_USERNAME` / `ADMIN_PASSWORD`).

@@ -7,6 +7,7 @@ from .auth import hash_password
 from .models import (
     AdminUser,
     Book,
+    FacebookPost,
     GalleryItem,
     PodcastEpisode,
     Quote,
@@ -609,5 +610,172 @@ def seed_database(db: Session) -> None:
             ),
         ]
         db.add_all(reviews_data)
+
+    if db.query(FacebookPost).count() == 0:
+        fb_search_url = "https://www.facebook.com/search/top/?q=%D0%94%D0%B8%D0%B4%D0%B0%D1%80%20%D0%90%D0%BC%D0%B0%D0%BD%D1%82%D0%B0%D0%B9"
+        facebook_posts_data = [
+            FacebookPost(
+                title_kk="Әдебиет – тұлға жасайтын ұстахана",
+                content_kk=(
+                    "Көркем әдебиеттің түпкі мұраты – сыртқы дүниені ұранмен өзгерту емес, "
+                    "адамның өз ішкі кеңістігін ізгілендіру, ой мен рухқа тірек болар дербес тұлғаны қалыптастыру.\n\n"
+                    "Шынайы кітап оқырманға дайын жауап ұсынбайды – ол сұрақ қоюды, күмәндануды және өз тағдырының "
+                    "терең мағынасын іздеуді үйретеді. Сөз қадірі кетпеген қоғамда ғана мәдени жад сақталады."
+                ),
+                title_ru="Литература — мастерская формирования личности",
+                content_ru=(
+                    "Подлинное назначение художественной литературы — не перекраивать внешний мир громкими лозунгами, "
+                    "а облагораживать внутреннее пространство человека и воспитывать самостоятельную, мыслящую личность.\n\n"
+                    "Настоящая книга не навязывает готовых ответов — она учит задавать вопросы и искать глубинный смысл "
+                    "собственной судьбы. Лишь там, где берегут слово, жива культурная память."
+                ),
+                title_en="Literature as a Forge of Human Personality",
+                content_en=(
+                    "The ultimate purpose of literature is not to reshape the outer world with slogans, "
+                    "but to refine the inner realm of the human spirit and forge an independent, reflective personality.\n\n"
+                    "A genuine book never imposes ready-made formulas — it teaches readers to question, feel, and seek "
+                    "deeper meaning in their own destiny."
+                ),
+                topic="adebiet",
+                published_date="2026-11",
+                post_url=fb_search_url,
+                is_pinned=True,
+                likes_count=418,
+                comments_count=64,
+            ),
+            FacebookPost(
+                title_kk="«Пұт-кітап» және Сөздің мәңгілік ғұмыры",
+                content_kk=(
+                    "«Дәуір» баспасынан жарық көрген «Пұт-кітап» жинағы – уақыт, жады және рухани сабақтастық "
+                    "жайлы ұзақ толғаныстардың жемісі. Тасқа қашалған жазу уақыт тезінен өтеді, бірақ адам "
+                    "санасында жатталған тірі Сөз ғана нағыз өлмейтін ескерткіш.\n\n"
+                    "Жаңа кітапты жылы қабылдап, пікір жазған барша оқырманға алғысым шексіз."
+                ),
+                title_ru="«Пұт-кітап» и вечная жизнь Слова",
+                content_ru=(
+                    "Сборник «Пұт-кітап» («Идол-книга»), вышедший в издательстве «Дәуір», — плод многолетних размышлений "
+                    "о времени, памяти и преемственности культуры. Камень хранит письмена веками, но подлинным бессмертным "
+                    "памятником остаётся живое Слово в человеческом сознании.\n\n"
+                    "Сердечно благодарю всех читателей за тёплый отклик и вдумчивые отзывы."
+                ),
+                title_en="Put-Kitap and the Eternal Life of the Word",
+                content_en=(
+                    "Published by Dauir Press, Put-Kitap reflects years of contemplation on time, memory, and cultural continuity. "
+                    "Inscriptions carved in stone endure for centuries, yet only the living Word preserved in human memory "
+                    "becomes a true monument.\n\n"
+                    "My sincere gratitude to every reader who welcomed this book."
+                ),
+                topic="kitap",
+                published_date="2026-10",
+                post_url=fb_search_url,
+                image_url="/images/didar-amantay.jpg",
+                is_pinned=True,
+                likes_count=512,
+                comments_count=89,
+            ),
+            FacebookPost(
+                title_kk="Кітап жолы: папирустан постмодерн дәуіріне дейін",
+                content_kk=(
+                    "Папирус пен пергаменттен бастау алған кітап мәдениеті бүгін цифрлық кеңістікке көшті. "
+                    "Алайда формасы өзгергенімен, оқудың табиғаты сол күйінде қалды: стиль – заманның тынысы, "
+                    "ал проза – дәуірдің философиялық автопортреті.\n\n"
+                    "Постмодернизм ескі дәстүрді жоққа шығармайды, керісінше, классикалық мұраны бүгінгі оймен қайта тілдестіреді."
+                ),
+                title_ru="Путь книги: от папируса до эпохи постмодерна",
+                content_ru=(
+                    "Книжная культура, прошедшая путь от папируса и пергамента до цифровой эпохи, меняет носитель, "
+                    "но сохраняет суть чтения: стиль остаётся дыханием времени, а проза — философским автопортретом эпохи.\n\n"
+                    "Постмодернизм не отрицает традицию — он вступает в новый диалог с классическим наследием."
+                ),
+                title_en="The Journey of the Book: From Papyrus to Postmodernity",
+                content_en=(
+                    "Book culture has traveled from papyrus and parchment into the digital sphere, yet reading preserves its essence: "
+                    "style remains the breath of an era, and prose serves as its philosophical self-portrait.\n\n"
+                    "Postmodernism does not reject tradition — it renews the dialogue with classical heritage."
+                ),
+                topic="filosofia",
+                published_date="2026-09",
+                post_url=fb_search_url,
+                likes_count=340,
+                comments_count=41,
+            ),
+            FacebookPost(
+                title_kk="Поэзия мен философия: Олжас Сүлейменов кеңістігі",
+                content_kk=(
+                    "Олжас Сүлейменовтің «Қыш кітабы» мен «Аз и Я» еңбектері тек поэтикалық жаңалық қана емес, "
+                    "түркі-славян тарихи танымын жаңа биікке көтерген іргелі философиялық пайым.\n\n"
+                    "Ұлттық тамырды әлемдік өркениет контексінде оқу – бүгінгі қазақ ойының басты міндеттерінің бірі."
+                ),
+                title_ru="Поэзия и философия: пространство Олжаса Сулейменова",
+                content_ru=(
+                    "«Глиняная книга» и «Аз и Я» Олжаса Сулейменова — это не только поэтическое новаторство, "
+                    "но и глубокое философское осмысление общей истории и диалога культур.\n\n"
+                    "Видеть национальные корни в масштабе мировой цивилизации — важная задача современной гуманитарной мысли."
+                ),
+                title_en="Poetry and Philosophy: The Horizon of Olzhas Suleimenov",
+                content_en=(
+                    "Olzhas Suleimenov's Clay Book and Az i Ya represent not only poetic innovation, "
+                    "but a profound philosophical exploration of shared history and cultural dialogue.\n\n"
+                    "Reading national roots within a planetary civilization remains an essential calling of modern thought."
+                ),
+                topic="adebiet",
+                published_date="2026-08",
+                post_url=fb_search_url,
+                likes_count=295,
+                comments_count=37,
+            ),
+            FacebookPost(
+                title_kk="Әлия ханым әлемі: әдеби сын және классикалық талғам",
+                content_kk=(
+                    "Әлия Бөпежанова секілді терең талғам иесі саналатын сыншылар – әдебиеттің ар-ұяты мен "
+                    "интеллектуалдық өлшемі. Постмодерн кеңістігінде өмір сүріп отырған классикалық дәуір өкілдері "
+                    "көркем сөздің деңгейін аласартпай ұстап тұрады.\n\n"
+                    "Қазақ сынының өміршең дәстүрін жалғастыру – жаңа буын қаламгерлерге ортақ парыз."
+                ),
+                title_ru="Мир Алии Бопежановой: литературная критика и классический вкус",
+                content_ru=(
+                    "Такие глубокие критики, как Алия Бопежанова, формируют интеллектуальную меру и совесть литературы. "
+                    "Мастера классической школы, тонко чувствующие эпоху постмодерна, удерживают высокую планку художественного слова.\n\n"
+                    "Продолжение традиций взыскательной критики — важное условие развития национальной прозы."
+                ),
+                title_en="The World of Aliya Bopezhanova: Criticism & Classical Taste",
+                content_en=(
+                    "Perceptive critics like Aliya Bopezhanova uphold the intellectual standard and conscience of literature. "
+                    "Bridging classical rigor with postmodern sensibility, her essays sustain the depth of literary discourse."
+                ),
+                topic="adebiet",
+                published_date="2026-07",
+                post_url=fb_search_url,
+                likes_count=264,
+                comments_count=28,
+            ),
+            FacebookPost(
+                title_kk="Қарқаралы сағынышы: проза мен кино тоғысында",
+                content_kk=(
+                    "Қарқаралының қарағайлы беткейі мен күзгі самалы – менің «Гүлдер мен кітаптар» романымның да, "
+                    "«Майдақоңыр» новеллаларымның да рухани бастауы. Прозадағы ішкі монолог пен кинокадрдағы "
+                    "үнсіз панорама бір мезетте тоғысқанда ғана кеңістік тіріледі."
+                ),
+                title_ru="Тоска по Каркаралы: на стыке прозы и кино",
+                content_ru=(
+                    "Сосновые склоны и осенний ветер Каркаралы — духовный исток романа «Цветы и книги» и цикла новелл "
+                    "«Майдақоңыр». Когда внутренний монолог прозы встречается с безмолвной панорамой кинокадра, "
+                    "пространство обретает живое дыхание."
+                ),
+                title_en="Longing for Karkaraly: Where Prose Meets Cinema",
+                content_en=(
+                    "The pine slopes and autumn breeze of Karkaraly lie at the spiritual root of both Flowers and Books "
+                    "and the Maidakonyr novellas. Only where the inner monologue of prose meets the silent panorama of cinema "
+                    "does space truly come alive."
+                ),
+                topic="kino",
+                published_date="2026-06",
+                post_url=fb_search_url,
+                image_url="/images/karkaraly-sketch.svg",
+                likes_count=387,
+                comments_count=52,
+            ),
+        ]
+        db.add_all(facebook_posts_data)
 
     db.commit()

@@ -1,6 +1,10 @@
 """FastAPI application entrypoint and REST API endpoints for Didar Amantay portal."""
 
+import html
 import re
+import urllib.error
+import urllib.parse
+import urllib.request
 import uuid
 from contextlib import asynccontextmanager
 from pathlib import Path
@@ -16,6 +20,7 @@ from .database import Base, SessionLocal, UPLOAD_DIR, engine, get_db
 from .models import (
     AdminUser,
     Book,
+    FacebookPost,
     GalleryItem,
     PodcastEpisode,
     Quote,
@@ -27,6 +32,11 @@ from .schemas import (
     BookCreate,
     BookResponse,
     BookUpdate,
+    FacebookFetchMetaRequest,
+    FacebookFetchMetaResponse,
+    FacebookPostCreate,
+    FacebookPostResponse,
+    FacebookPostUpdate,
     GalleryCreate,
     GalleryResponse,
     LoginRequest,
@@ -138,6 +148,11 @@ def site_overview(db: Session = Depends(get_db)):
         .order_by(ReaderReview.created_at.desc(), ReaderReview.id.desc())
         .all()
     )
+    facebook_posts = (
+        db.query(FacebookPost)
+        .order_by(FacebookPost.is_pinned.desc(), FacebookPost.published_date.desc(), FacebookPost.id.desc())
+        .all()
+    )
     return SiteOverviewResponse(
         books=books,
         works=works,
@@ -145,11 +160,13 @@ def site_overview(db: Session = Depends(get_db)):
         podcasts=podcasts,
         gallery=gallery,
         reviews=reviews,
+        facebook_posts=facebook_posts,
         stats={
             "books_count": len(books),
             "works_count": len(works),
             "languages_count": 14,
             "genres_count": 11,
+            "facebook_posts_count": len(facebook_posts),
         },
     )
 
@@ -522,3 +539,171 @@ async def upload_file(
     dest.write_bytes(content)
 
     return {"url": f"/uploads/{saved_name}", "filename": original_name}
+
+
+# --- Facebook Posts ---
+
+ALLOWED_FACEBOOK_HOSTS = {
+    "facebook.com",
+    "www.facebook.com",
+    "m.facebook.com",
+    "web.facebook.com",
+    "fb.watch",
+}
+
+
+class _FacebookOnlyRedirectHandler(urllib.request.HTTPRedirectHandler):
+    """Ensure HTTP redirects never leave allowed HTTPS Facebook domains."""
+
+    def redirect_request(self, req, fp, code, msg, headers, newurl):
+        resolved = urllib.parse.urljoin(req.full_url, newurl)
+        parsed = urllib.parse.urlparse(resolved)
+        if parsed.scheme != "https" or (parsed.hostname or "").lower() not in ALLOWED_FACEBOOK_HOSTS:
+            raise urllib.error.URLError("Blocked redirect outside Facebook domains")
+        return super().redirect_request(req, fp, code, msg, headers, resolved)
+
+
+def _extract_meta_content(page_html: str, *keys: str) -> str:
+    """Extract meta tag content attribute matching any OpenGraph property or name."""
+    for key in keys:
+        escaped = re.escape(key)
+        patterns = (
+            rf'<meta[^>]+(?:property|name)=["\']{escaped}["\'][^>]+content=["\']([^"\']*)["\']',
+            rf'<meta[^>]+content=["\']([^"\']*)["\'][^>]+(?:property|name)=["\']{escaped}["\']',
+        )
+        for pattern in patterns:
+            match = re.search(pattern, page_html, re.IGNORECASE | re.DOTALL)
+            if match and match.group(1).strip():
+                return html.unescape(match.group(1)).strip()
+    return ""
+
+
+@app.get("/api/facebook-posts", response_model=List[FacebookPostResponse])
+def list_facebook_posts(
+    topic: Optional[str] = Query(default=None),
+    db: Session = Depends(get_db),
+):
+    """List Didar Amantay Facebook posts ordered by pinned status and date."""
+    query = db.query(FacebookPost)
+    if topic and topic != "all":
+        query = query.filter(FacebookPost.topic == topic)
+    return query.order_by(
+        FacebookPost.is_pinned.desc(),
+        FacebookPost.published_date.desc(),
+        FacebookPost.id.desc(),
+    ).all()
+
+
+@app.post("/api/facebook-posts", response_model=FacebookPostResponse, status_code=status.HTTP_201_CREATED)
+def create_facebook_post(
+    payload: FacebookPostCreate,
+    db: Session = Depends(get_db),
+    _: AdminUser = Depends(require_admin),
+):
+    """Create a Facebook post entry (Admin only)."""
+    post = FacebookPost(**payload.model_dump())
+    db.add(post)
+    db.commit()
+    db.refresh(post)
+    return post
+
+
+@app.put("/api/facebook-posts/{post_id}", response_model=FacebookPostResponse)
+def update_facebook_post(
+    post_id: int,
+    payload: FacebookPostUpdate,
+    db: Session = Depends(get_db),
+    _: AdminUser = Depends(require_admin),
+):
+    """Update a Facebook post entry (Admin only)."""
+    post = db.query(FacebookPost).filter(FacebookPost.id == post_id).first()
+    if not post:
+        raise HTTPException(status_code=404, detail="Facebook post not found")
+    for key, val in payload.model_dump(exclude_unset=True).items():
+        setattr(post, key, val)
+    db.commit()
+    db.refresh(post)
+    return post
+
+
+@app.delete("/api/facebook-posts/{post_id}", status_code=status.HTTP_204_NO_CONTENT)
+def delete_facebook_post(
+    post_id: int,
+    db: Session = Depends(get_db),
+    _: AdminUser = Depends(require_admin),
+):
+    """Delete a Facebook post entry (Admin only)."""
+    post = db.query(FacebookPost).filter(FacebookPost.id == post_id).first()
+    if not post:
+        raise HTTPException(status_code=404, detail="Facebook post not found")
+    db.delete(post)
+    db.commit()
+    return None
+
+
+@app.post("/api/facebook-posts/fetch-meta", response_model=FacebookFetchMetaResponse)
+def fetch_facebook_meta(
+    payload: FacebookFetchMetaRequest,
+    _: AdminUser = Depends(require_admin),
+):
+    """Safely fetch public OpenGraph metadata from a Facebook post URL (Admin only)."""
+    raw_url = payload.url.strip()
+    parsed = urllib.parse.urlparse(raw_url)
+    hostname = (parsed.hostname or "").lower()
+    if parsed.scheme != "https" or hostname not in ALLOWED_FACEBOOK_HOSTS:
+        raise HTTPException(
+            status_code=status.HTTP_400_BAD_REQUEST,
+            detail="Тек https://facebook.com сілтемелері рұқсат етілген",
+        )
+
+    opener = urllib.request.build_opener(_FacebookOnlyRedirectHandler)
+    req = urllib.request.Request(
+        raw_url,
+        headers={
+            "User-Agent": (
+                "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) "
+                "AppleWebKit/537.36 (KHTML, like Gecko) Chrome/126.0.0.0 Safari/537.36"
+            ),
+            "Accept-Language": "kk,ru;q=0.9,en;q=0.8",
+        },
+    )
+    try:
+        with opener.open(req, timeout=5) as resp:
+            raw_bytes = resp.read(262144)
+        page_html = raw_bytes.decode("utf-8", errors="replace")
+    except Exception:
+        return FacebookFetchMetaResponse(
+            extracted=False,
+            message="Facebook сілтемесінен мәтін алынбады (парақша жабық немесе желі шектеуі). Мәтінді қолмен қойыңыз.",
+        )
+
+    title = _extract_meta_content(page_html, "og:title", "twitter:title")
+    content = _extract_meta_content(page_html, "og:description", "description", "twitter:description")
+    image_url = _extract_meta_content(page_html, "og:image") or None
+
+    generic_titles = {
+        "facebook",
+        "log into facebook",
+        "log in to facebook",
+        "войдите на facebook",
+        "войдите в facebook",
+        "facebook - log in or sign up",
+    }
+    if title.lower() in generic_titles:
+        title = ""
+
+    extracted = bool(title or content)
+    if not extracted:
+        return FacebookFetchMetaResponse(
+            extracted=False,
+            image_url=image_url,
+            message="Facebook жүйеге кіруді сұрады — жазба мәтінін тікелей көшіріп қойыңыз.",
+        )
+
+    return FacebookFetchMetaResponse(
+        extracted=True,
+        title=title[:300],
+        content=content,
+        image_url=image_url,
+        message="Facebook жазбасының деректері сәтті тартылды!",
+    )

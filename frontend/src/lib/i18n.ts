@@ -42,6 +42,7 @@ export interface UIStrings {
   siteSubtitle: string;
   navBio: string;
   navBooks: string;
+  navFacebook: string;
   navWorks: string;
   navNew: string;
   navQuotes: string;
@@ -110,6 +111,18 @@ export interface UIStrings {
   reviewSubmitBtn: string;
   reviewSuccess: string;
 
+  fbBadge: string;
+  fbHeading: string;
+  fbSub: string;
+  fbProfileBtn: string;
+  fbOpenPost: string;
+  fbPinned: string;
+  fbReadMore: string;
+  fbShowLess: string;
+  fbEmbedBtn: string;
+  fbHideEmbedBtn: string;
+  fbTopics: Record<"all" | "adebiet" | "filosofia" | "kitap" | "kino" | "kogam", string>;
+
   footerTagline: string;
   footerContactTitle: string;
   footerDomainsTitle: string;
@@ -121,6 +134,7 @@ const KK_UI: UIStrings = {
   siteSubtitle: "Ресми әдеби портал",
   navBio: "Өмірбаяны",
   navBooks: "Кітаптар",
+  navFacebook: "Facebook",
   navWorks: "Шығармашылығы",
   navNew: "Жаңа туындылары",
   navQuotes: "Ойлар мен метафора",
@@ -192,6 +206,25 @@ const KK_UI: UIStrings = {
   reviewSubmitBtn: "Пікір жіберу",
   reviewSuccess: "Рақмет! Сіздің пікіріңіз сәтті жарияланды.",
 
+  fbBadge: "FACEBOOK ЖАЗБАЛАРЫ",
+  fbHeading: "Facebook желісіндегі жазбалары",
+  fbSub: "Қаламгердің әлеуметтік желідегі жаңа ой-толғамдары, әдеби эсселері мен оқырмандармен бөліскен жазбалары",
+  fbProfileBtn: "Facebook парақшасы",
+  fbOpenPost: "Facebook-тен ашу",
+  fbPinned: "Бекітілген",
+  fbReadMore: "Толық оқу",
+  fbShowLess: "Жиыру",
+  fbEmbedBtn: "Түпнұсқа карточка",
+  fbHideEmbedBtn: "Жасыру",
+  fbTopics: {
+    all: "Барлық жазба",
+    adebiet: "Әдебиет",
+    filosofia: "Философия",
+    kitap: "Кітаптар",
+    kino: "Кино және өнер",
+    kogam: "Қоғам",
+  },
+
   footerTagline: "Қазақтың көрнекті жазушысы, кинодраматург Дидар Амантайдың ресми әдеби мұрағаты.",
   footerContactTitle: "Байланыс",
   footerDomainsTitle: "Ресми ресурстар",
@@ -215,6 +248,7 @@ const EN_UI: UIStrings = {
   siteSubtitle: "Official Literary Portal",
   navBio: "Biography",
   navBooks: "Books",
+  navFacebook: "Facebook",
   navWorks: "Works",
   navNew: "New Works",
   navQuotes: "Thoughts",
@@ -286,6 +320,25 @@ const EN_UI: UIStrings = {
   reviewSubmitBtn: "Submit Review",
   reviewSuccess: "Thank you! Your review has been published.",
 
+  fbBadge: "FACEBOOK POSTS",
+  fbHeading: "Posts from Facebook",
+  fbSub: "Didar Amantay's recent Facebook notes, literary reflections, essays, and announcements",
+  fbProfileBtn: "Facebook Profile",
+  fbOpenPost: "Open on Facebook",
+  fbPinned: "Pinned",
+  fbReadMore: "Read more",
+  fbShowLess: "Show less",
+  fbEmbedBtn: "Original card",
+  fbHideEmbedBtn: "Hide card",
+  fbTopics: {
+    all: "All posts",
+    adebiet: "Literature",
+    filosofia: "Philosophy",
+    kitap: "Books",
+    kino: "Cinema & Art",
+    kogam: "Society",
+  },
+
   footerTagline: "Official literary archive and portal of Kazakh writer and screenwriter Didar Amantay.",
   footerContactTitle: "Contacts",
   footerDomainsTitle: "Official Domains",
@@ -309,6 +362,7 @@ const RU_UI: UIStrings = {
   siteSubtitle: "Официальный литературный портал",
   navBio: "Биография",
   navBooks: "Книги",
+  navFacebook: "Facebook",
   navWorks: "Творчество",
   navNew: "Новые работы",
   navQuotes: "Мысли и метафоры",
@@ -380,6 +434,25 @@ const RU_UI: UIStrings = {
   reviewSubmitBtn: "Отправить отзыв",
   reviewSuccess: "Спасибо! Ваш отзыв успешно опубликован.",
 
+  fbBadge: "ПОСТЫ ИЗ FACEBOOK",
+  fbHeading: "Публикации и заметки из Facebook",
+  fbSub: "Новые размышления, эссе, отклики и литературные заметки Дидара Амантая из Facebook",
+  fbProfileBtn: "Страница в Facebook",
+  fbOpenPost: "Открыть в Facebook",
+  fbPinned: "Закреплено",
+  fbReadMore: "Читать полностью",
+  fbShowLess: "Свернуть",
+  fbEmbedBtn: "Карточка поста",
+  fbHideEmbedBtn: "Скрыть",
+  fbTopics: {
+    all: "Все посты",
+    adebiet: "Литература",
+    filosofia: "Философия",
+    kitap: "Книги",
+    kino: "Кино и искусство",
+    kogam: "Общество",
+  },
+
   footerTagline: "Официальный литературный портал казахского писателя и кинодраматурга Дидара Амантая.",
   footerContactTitle: "Контакты",
   footerDomainsTitle: "Официальные домены",
@@ -404,6 +477,7 @@ const PARTIAL_TRANSLATIONS: Partial<Record<LangCode, Partial<UIStrings>>> = {
     siteSubtitle: "Portail littéraire officiel",
     navBio: "Biographie",
     navBooks: "Livres",
+    navFacebook: "Facebook",
     navWorks: "Œuvres",
     navPodcast: "Teledidar.kz",
     navReviews: "Critiques",
@@ -413,11 +487,13 @@ const PARTIAL_TRANSLATIONS: Partial<Record<LangCode, Partial<UIStrings>>> = {
     booksHeading: "Livres et Éditions",
     worksHeading: "Œuvres dans 11 genres",
     readExcerptBtn: "Lire un extrait",
+    fbHeading: "Publications Facebook",
   },
   de: {
     siteSubtitle: "Offizielles Literaturportal",
     navBio: "Biografie",
     navBooks: "Bücher",
+    navFacebook: "Facebook",
     navWorks: "Werke",
     navReviews: "Rezensionen",
     heroTitle: "Didar Amantay",
@@ -425,11 +501,13 @@ const PARTIAL_TRANSLATIONS: Partial<Record<LangCode, Partial<UIStrings>>> = {
     heroPrimaryBtn: "Bücher entdecken",
     booksHeading: "Bücher & Ausgaben",
     readExcerptBtn: "Auszug lesen",
+    fbHeading: "Facebook-Beiträge",
   },
   tr: {
     siteSubtitle: "Resmi Edebiyat Portalı",
     navBio: "Biyografi",
     navBooks: "Kitaplar",
+    navFacebook: "Facebook",
     navWorks: "Eserler",
     navQuotes: "Düşünceler",
     navReviews: "Okur Yorumları",
@@ -438,11 +516,13 @@ const PARTIAL_TRANSLATIONS: Partial<Record<LangCode, Partial<UIStrings>>> = {
     heroPrimaryBtn: "Kitapları Keşfet",
     booksHeading: "Kitaplar",
     readExcerptBtn: "Bölüm Oku",
+    fbHeading: "Facebook Paylaşımları",
   },
   zh: {
     siteSubtitle: "官方文学门户",
     navBio: "生平简介",
     navBooks: "著作书籍",
+    navFacebook: "Facebook",
     navWorks: "文学创作",
     navReviews: "读者评论",
     heroTitle: "迪达尔·阿曼泰 (Didar Amantay)",
@@ -450,11 +530,13 @@ const PARTIAL_TRANSLATIONS: Partial<Record<LangCode, Partial<UIStrings>>> = {
     heroPrimaryBtn: "阅读著作",
     booksHeading: "出版书籍",
     readExcerptBtn: "阅读节选",
+    fbHeading: "Facebook 动态与随笔",
   },
   ko: {
     siteSubtitle: "공식 문학 포털",
     navBio: "작가 소개",
     navBooks: "저서",
+    navFacebook: "Facebook",
     navWorks: "작품 세계",
     navReviews: "독자 서평",
     heroTitle: "디다르 아만타이 (Didar Amantay)",
@@ -462,11 +544,13 @@ const PARTIAL_TRANSLATIONS: Partial<Record<LangCode, Partial<UIStrings>>> = {
     heroPrimaryBtn: "도서 살펴보기",
     booksHeading: "출간 도서",
     readExcerptBtn: "발췌 읽기",
+    fbHeading: "Facebook 게시물",
   },
   ar: {
     siteSubtitle: "البوابة الأدبية الرسمية",
     navBio: "السيرة الذاتية",
     navBooks: "الكتب",
+    navFacebook: "فيسبوك",
     navWorks: "الأعمال الأدبية",
     navQuotes: "الأفكار والاستعارات",
     navReviews: "آراء القراء",
@@ -475,56 +559,67 @@ const PARTIAL_TRANSLATIONS: Partial<Record<LangCode, Partial<UIStrings>>> = {
     heroPrimaryBtn: "استكشف الكتب",
     booksHeading: "الكتب والإصدارات",
     readExcerptBtn: "اقرأ مقتطفاً",
+    fbHeading: "منشورات فيسبوك",
   },
   mn: {
     siteSubtitle: "Албан ёсны утга зохиолын портал",
     navBio: "Намтар",
     navBooks: "Номууд",
+    navFacebook: "Facebook",
     navWorks: "Бүтээлүүд",
     heroTitle: "Дидар Амантай",
     heroRole: "Казахын нэрт зохиолч, кино зохиолч, гүн ухаантан",
     heroPrimaryBtn: "Ном унших",
     booksHeading: "Хэвлэгдсэн номууд",
+    fbHeading: "Facebook нийтлэлүүд",
   },
   uz: {
     siteSubtitle: "Rasmiy adabiy portal",
     navBio: "Tarjimai hol",
     navBooks: "Kitoblar",
+    navFacebook: "Facebook",
     navWorks: "Asarlar",
     navReviews: "Kitobxon fikrlari",
     heroTitle: "Didar Amantay",
     heroRole: "Qozoq yozuvchisi, kinodramaturg va mutafakkir",
     heroPrimaryBtn: "Kitoblarni oʻqish",
     booksHeading: "Nashr etilgan kitoblar",
+    fbHeading: "Facebook postlari",
   },
   ky: {
     siteSubtitle: "Расмий адабий портал",
     navBio: "Өмүр баяны",
     navBooks: "Китептер",
+    navFacebook: "Facebook",
     navWorks: "Чыгармачылыгы",
     navReviews: "Окурман пикири",
     heroTitle: "Дидар Амантай",
     heroRole: "Казак жазуучусу, кинодраматург, философ",
     heroPrimaryBtn: "Китептерди окуу",
     booksHeading: "Китептер",
+    fbHeading: "Facebook посттору",
   },
   ka: {
     siteSubtitle: "ოფიციალური ლიტერატურული პორტალი",
     navBio: "ბიოგრაფია",
     navBooks: "წიგნები",
+    navFacebook: "Facebook",
     navWorks: "შემოქმედება",
     heroTitle: "დიდარ ამანთაი",
     heroRole: "ყაზახი მწერალი, კინოდრამატურგი და მოაზროვნე",
     heroPrimaryBtn: "წიგნების ნახვა",
+    fbHeading: "Facebook პოსტები",
   },
   sah: {
     siteSubtitle: "Официальнай литературнай портал",
     navBio: "Олоҕун олуктара",
     navBooks: "Кинигэлэр",
+    navFacebook: "Facebook",
     navWorks: "Айымньылара",
     heroTitle: "Дидар Амантай",
     heroRole: "Казах биллиилээх суруйааччыта, киинэ драматура",
     heroPrimaryBtn: "Кинигэлэри көрүү",
+    fbHeading: "Facebook суруктара",
   },
 };
 
@@ -534,7 +629,12 @@ export function getUIStrings(lang: LangCode): UIStrings {
   if (lang === "ru") return RU_UI;
   const base = EN_UI;
   const overrides = PARTIAL_TRANSLATIONS[lang] || {};
-  return { ...base, ...overrides, genres: { ...base.genres, ...(overrides.genres || {}) } };
+  return {
+    ...base,
+    ...overrides,
+    genres: { ...base.genres, ...(overrides.genres || {}) },
+    fbTopics: { ...base.fbTopics, ...(overrides.fbTopics || {}) },
+  };
 }
 
 export function getLanguageMeta(code: LangCode): LanguageOption {

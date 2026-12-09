@@ -29,8 +29,10 @@ def test_health_and_overview(client: TestClient):
     assert len(data["podcasts"]) >= 4
     assert len(data["gallery"]) >= 4
     assert len(data["reviews"]) >= 4
+    assert len(data["facebook_posts"]) >= 6
     assert data["stats"]["languages_count"] == 14
     assert data["stats"]["genres_count"] == 11
+    assert data["stats"]["facebook_posts_count"] >= 6
 
 
 def test_all_11_genres_present(client: TestClient):
@@ -134,3 +136,62 @@ def test_upload_and_review_submission(client: TestClient):
     assert rev.status_code == 201
     rev_id = rev.json()["id"]
     assert client.delete(f"/api/reviews/{rev_id}", headers=headers).status_code == 204
+
+
+def test_facebook_posts_crud_and_ssrf_guard(client: TestClient):
+    # Unauthenticated creation must be rejected
+    unauth = client.post("/api/facebook-posts", json={"content_kk": "Unauthorized post"})
+    assert unauth.status_code == 401
+
+    username = os.getenv("ADMIN_USERNAME", "admin")
+    password = os.getenv("ADMIN_PASSWORD", "didar2026")
+    token = client.post("/api/auth/login", json={"username": username, "password": password}).json()["access_token"]
+    headers = {"Authorization": f"Bearer {token}"}
+
+    # Create post
+    create_res = client.post(
+        "/api/facebook-posts",
+        headers=headers,
+        json={
+            "title_kk": "Тестілік Facebook жазбасы",
+            "content_kk": "Әдебиет пен уақыт туралы қысқаша жазба.",
+            "title_ru": "Тестовая запись Facebook",
+            "content_ru": "Короткая заметка о литературе и времени.",
+            "title_en": "Test Facebook Note",
+            "content_en": "A brief note on literature and time.",
+            "topic": "filosofia",
+            "published_date": "2026-12",
+            "post_url": "https://www.facebook.com/didar.amantay/posts/1234567890",
+            "is_pinned": False,
+            "likes_count": 15,
+            "comments_count": 3,
+        },
+    )
+    assert create_res.status_code == 201
+    post_id = create_res.json()["id"]
+    assert create_res.json()["topic"] == "filosofia"
+
+    # Topic filter
+    filtered = client.get("/api/facebook-posts?topic=filosofia")
+    assert filtered.status_code == 200
+    items = filtered.json()
+    assert any(item["id"] == post_id for item in items)
+    assert all(item["topic"] == "filosofia" for item in items)
+
+    # Update post
+    upd = client.put(
+        f"/api/facebook-posts/{post_id}",
+        headers=headers,
+        json={"title_kk": "Жаңартылған Facebook жазбасы", "is_pinned": True},
+    )
+    assert upd.status_code == 200
+    assert upd.json()["title_kk"] == "Жаңартылған Facebook жазбасы"
+    assert upd.json()["is_pinned"] is True
+
+    # SSRF guard for fetch-meta
+    for bad_url in ("http://127.0.0.1:8000/api/health", "https://example.com/post"):
+        bad_res = client.post("/api/facebook-posts/fetch-meta", headers=headers, json={"url": bad_url})
+        assert bad_res.status_code == 400
+
+    # Delete test post cleanly
+    assert client.delete(f"/api/facebook-posts/{post_id}", headers=headers).status_code == 204

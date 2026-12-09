@@ -208,6 +208,65 @@ class ReviewResponse(ReviewCreate):
     created_at: datetime
 
 
+class FacebookPostBase(BaseModel):
+    title_kk: str = Field(default="", max_length=300)
+    content_kk: str = Field(..., min_length=1)
+    title_ru: str = Field(default="", max_length=300)
+    content_ru: str = Field(default="")
+    title_en: str = Field(default="", max_length=300)
+    content_en: str = Field(default="")
+    topic: str = Field(default="adebiet", max_length=64)
+    published_date: str = Field(default="2026", max_length=64)
+    post_url: str = Field(
+        default="https://www.facebook.com/search/top/?q=%D0%94%D0%B8%D0%B4%D0%B0%D1%80%20%D0%90%D0%BC%D0%B0%D0%BD%D1%82%D0%B0%D0%B9",
+        max_length=500,
+    )
+    image_url: Optional[str] = Field(default=None, max_length=500)
+    is_pinned: bool = False
+    likes_count: int = Field(default=0, ge=0)
+    comments_count: int = Field(default=0, ge=0)
+    translations: Dict[str, Any] = Field(default_factory=dict)
+
+
+class FacebookPostCreate(FacebookPostBase):
+    pass
+
+
+class FacebookPostUpdate(BaseModel):
+    title_kk: Optional[str] = Field(default=None, max_length=300)
+    content_kk: Optional[str] = Field(default=None, min_length=1)
+    title_ru: Optional[str] = Field(default=None, max_length=300)
+    content_ru: Optional[str] = None
+    title_en: Optional[str] = Field(default=None, max_length=300)
+    content_en: Optional[str] = None
+    topic: Optional[str] = Field(default=None, max_length=64)
+    published_date: Optional[str] = Field(default=None, max_length=64)
+    post_url: Optional[str] = Field(default=None, max_length=500)
+    image_url: Optional[str] = Field(default=None, max_length=500)
+    is_pinned: Optional[bool] = None
+    likes_count: Optional[int] = Field(default=None, ge=0)
+    comments_count: Optional[int] = Field(default=None, ge=0)
+    translations: Optional[Dict[str, Any]] = None
+
+
+class FacebookPostResponse(FacebookPostBase):
+    model_config = ConfigDict(from_attributes=True)
+    id: int
+    created_at: datetime
+
+
+class FacebookFetchMetaRequest(BaseModel):
+    url: str = Field(..., min_length=10, max_length=500)
+
+
+class FacebookFetchMetaResponse(BaseModel):
+    extracted: bool
+    title: str = ""
+    content: str = ""
+    image_url: Optional[str] = None
+    message: str = ""
+
+
 class SiteOverviewResponse(BaseModel):
     books: List[BookResponse]
     works: List[WorkResponse]
@@ -215,4 +274,5 @@ class SiteOverviewResponse(BaseModel):
     podcasts: List[PodcastResponse]
     gallery: List[GalleryResponse]
     reviews: List[ReviewResponse]
+    facebook_posts: List[FacebookPostResponse] = Field(default_factory=list)
     stats: Dict[str, int]

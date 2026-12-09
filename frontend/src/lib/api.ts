@@ -1,5 +1,6 @@
 import {
   BookItem,
+  FacebookPostItem,
   GalleryEntry,
   PodcastItem,
   QuoteItem,
@@ -171,6 +172,36 @@ export const api = {
       method: "DELETE",
       headers: { Authorization: `Bearer ${token}` },
     }),
+
+  createFacebookPost: (token: string, payload: Partial<FacebookPostItem>) =>
+    requestJson<FacebookPostItem>("/api/facebook-posts", {
+      method: "POST",
+      headers: authHeaders(token),
+      body: JSON.stringify(payload),
+    }),
+
+  updateFacebookPost: (token: string, id: number, payload: Partial<FacebookPostItem>) =>
+    requestJson<FacebookPostItem>(`/api/facebook-posts/${id}`, {
+      method: "PUT",
+      headers: authHeaders(token),
+      body: JSON.stringify(payload),
+    }),
+
+  deleteFacebookPost: (token: string, id: number) =>
+    requestJson<void>(`/api/facebook-posts/${id}`, {
+      method: "DELETE",
+      headers: { Authorization: `Bearer ${token}` },
+    }),
+
+  fetchFacebookMeta: (token: string, url: string) =>
+    requestJson<{ extracted: boolean; title: string; content: string; image_url?: string | null; message: string }>(
+      "/api/facebook-posts/fetch-meta",
+      {
+        method: "POST",
+        headers: authHeaders(token),
+        body: JSON.stringify({ url }),
+      }
+    ),
 
   uploadFile: async (token: string, file: File): Promise<{ url: string; filename: string }> => {
     const formData = new FormData();

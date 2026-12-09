@@ -114,6 +114,27 @@ export interface ReviewItem {
   created_at: string;
 }
 
+export type FacebookTopic = "adebiet" | "filosofia" | "kitap" | "kino" | "kogam";
+
+export interface FacebookPostItem {
+  id: number;
+  title_kk: string;
+  content_kk: string;
+  title_ru: string;
+  content_ru: string;
+  title_en: string;
+  content_en: string;
+  topic: FacebookTopic | string;
+  published_date: string;
+  post_url: string;
+  image_url?: string | null;
+  is_pinned: boolean;
+  likes_count: number;
+  comments_count: number;
+  translations: Record<string, { title?: string; content?: string }>;
+  created_at: string;
+}
+
 export interface SiteOverview {
   books: BookItem[];
   works: WorkItem[];
@@ -121,10 +142,12 @@ export interface SiteOverview {
   podcasts: PodcastItem[];
   gallery: GalleryEntry[];
   reviews: ReviewItem[];
+  facebook_posts: FacebookPostItem[];
   stats: {
     books_count: number;
     works_count: number;
     languages_count: number;
     genres_count: number;
+    facebook_posts_count?: number;
   };
 }

@@ -140,3 +140,30 @@ class ReaderReview(Base):
     content: Mapped[str] = mapped_column(Text, nullable=False)
     is_approved: Mapped[bool] = mapped_column(Boolean, default=True, nullable=False)
     created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=utc_now)
+
+
+class FacebookPost(Base):
+    """Facebook literary note or public post by Didar Amantay."""
+
+    __tablename__ = "facebook_posts"
+
+    id: Mapped[int] = mapped_column(Integer, primary_key=True, index=True)
+    title_kk: Mapped[str] = mapped_column(String(300), nullable=False, default="")
+    content_kk: Mapped[str] = mapped_column(Text, nullable=False)
+    title_ru: Mapped[str] = mapped_column(String(300), nullable=False, default="")
+    content_ru: Mapped[str] = mapped_column(Text, nullable=False, default="")
+    title_en: Mapped[str] = mapped_column(String(300), nullable=False, default="")
+    content_en: Mapped[str] = mapped_column(Text, nullable=False, default="")
+    topic: Mapped[str] = mapped_column(String(64), nullable=False, default="adebiet", index=True)
+    published_date: Mapped[str] = mapped_column(String(64), nullable=False, default="2026")
+    post_url: Mapped[str] = mapped_column(
+        String(500),
+        nullable=False,
+        default="https://www.facebook.com/search/top/?q=%D0%94%D0%B8%D0%B4%D0%B0%D1%80%20%D0%90%D0%BC%D0%B0%D0%BD%D1%82%D0%B0%D0%B9",
+    )
+    image_url: Mapped[Optional[str]] = mapped_column(String(500), nullable=True)
+    is_pinned: Mapped[bool] = mapped_column(Boolean, default=False, nullable=False)
+    likes_count: Mapped[int] = mapped_column(Integer, nullable=False, default=0)
+    comments_count: Mapped[int] = mapped_column(Integer, nullable=False, default=0)
+    translations: Mapped[Dict[str, Any]] = mapped_column(JSON, default=dict, nullable=False)
+    created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=utc_now)

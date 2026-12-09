@@ -32,6 +32,7 @@ export default function Navbar({ lang, onChangeLang, ui }: NavbarProps) {
   const navItems = [
     { href: "#biography", label: ui.navBio },
     { href: "#books", label: ui.navBooks },
+    { href: "#facebook", label: ui.navFacebook },
     { href: "#works", label: ui.navWorks },
     { href: "#quotes", label: ui.navQuotes },
     { href: "#gallery", label: ui.navGallery },

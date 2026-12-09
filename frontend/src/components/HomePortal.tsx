@@ -12,6 +12,7 @@ import WorksGenresSection from "./WorksGenresSection";
 import QuotesMetaphorsSection from "./QuotesMetaphorsSection";
 import PhotoGallerySection from "./PhotoGallerySection";
 import TeledidarPodcastSection from "./TeledidarPodcastSection";
+import FacebookPostsSection from "./FacebookPostsSection";
 import ReaderReviewsSection from "./ReaderReviewsSection";
 import Footer from "./Footer";
 
@@ -105,6 +106,15 @@ export default function HomePortal({ initialData }: HomePortalProps) {
                   >
                     <Mic className="w-4 h-4 text-bronze" />
                     <span>{ui.heroSecondaryBtn}</span>
+                  </a>
+                  <a
+                    href="#facebook"
+                    className="inline-flex items-center gap-2 px-5 py-3 rounded-full bg-[#1877F2]/10 border border-[#1877F2]/30 hover:bg-[#1877F2] hover:text-white text-[#1877F2] text-sm font-semibold transition-colors shadow-sm"
+                  >
+                    <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" className="w-4 h-4">
+                      <path d="M13.5 9H16V6h-2.5C11.57 6 10 7.57 10 9.5V11H8v3h2v7h3v-7h2.3l.5-3H13V9.5c0-.28.22-.5.5-.5Z" />
+                    </svg>
+                    <span>{ui.navFacebook}</span>
                   </a>
                 </div>
 
@@ -217,6 +227,7 @@ export default function HomePortal({ initialData }: HomePortalProps) {
         {data && (
           <>
             <BooksSection books={data.books} lang={lang} ui={ui} />
+            <FacebookPostsSection posts={data.facebook_posts || []} lang={lang} ui={ui} />
             <BiographySection ui={ui} />
             <WorksGenresSection works={data.works} lang={lang} ui={ui} />
             <QuotesMetaphorsSection quotes={data.quotes} lang={lang} ui={ui} />
