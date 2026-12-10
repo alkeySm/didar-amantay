@@ -33,6 +33,10 @@ def test_health_and_overview(client: TestClient):
     assert data["stats"]["languages_count"] == 14
     assert data["stats"]["genres_count"] == 11
     assert data["stats"]["facebook_posts_count"] >= 6
+    assert all(
+        "/search/" not in p["post_url"] and p["post_url"].startswith("https://www.facebook.com/")
+        for p in data["facebook_posts"]
+    )
 
 
 def test_all_11_genres_present(client: TestClient):

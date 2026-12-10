@@ -87,7 +87,7 @@ export default function Footer({ ui }: FooterProps) {
               </li>
               <li>
                 <a
-                  href="https://www.facebook.com/search/top/?q=%D0%94%D0%B8%D0%B4%D0%B0%D1%80%20%D0%90%D0%BC%D0%B0%D0%BD%D1%82%D0%B0%D0%B9"
+                  href="https://www.facebook.com/profile.php?id=61571858052282"
                   target="_blank"
                   rel="noreferrer"
                   className="inline-flex items-center gap-2 hover:text-[#D4B483] transition-colors"

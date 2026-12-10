@@ -159,7 +159,7 @@ class FacebookPost(Base):
     post_url: Mapped[str] = mapped_column(
         String(500),
         nullable=False,
-        default="https://www.facebook.com/search/top/?q=%D0%94%D0%B8%D0%B4%D0%B0%D1%80%20%D0%90%D0%BC%D0%B0%D0%BD%D1%82%D0%B0%D0%B9",
+        default="https://www.facebook.com/profile.php?id=61571858052282",
     )
     image_url: Mapped[Optional[str]] = mapped_column(String(500), nullable=True)
     is_pinned: Mapped[bool] = mapped_column(Boolean, default=False, nullable=False)

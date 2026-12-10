@@ -611,8 +611,9 @@ def seed_database(db: Session) -> None:
         ]
         db.add_all(reviews_data)
 
+    didar_fb_url = "https://www.facebook.com/profile.php?id=61571858052282"
     if db.query(FacebookPost).count() == 0:
-        fb_search_url = "https://www.facebook.com/search/top/?q=%D0%94%D0%B8%D0%B4%D0%B0%D1%80%20%D0%90%D0%BC%D0%B0%D0%BD%D1%82%D0%B0%D0%B9"
+        fb_search_url = didar_fb_url
         facebook_posts_data = [
             FacebookPost(
                 title_kk="Әдебиет – тұлға жасайтын ұстахана",
@@ -777,5 +778,13 @@ def seed_database(db: Session) -> None:
             ),
         ]
         db.add_all(facebook_posts_data)
+
+    broken_fb_posts = (
+        db.query(FacebookPost)
+        .filter(FacebookPost.post_url.like("https://www.facebook.com/search/%"))
+        .all()
+    )
+    for post in broken_fb_posts:
+        post.post_url = didar_fb_url
 
     db.commit()

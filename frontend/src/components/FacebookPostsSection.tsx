@@ -5,8 +5,14 @@ import { Pin, ThumbsUp, MessageCircle, ExternalLink, BadgeCheck, Code2 } from "l
 import { FacebookPostItem, FacebookTopic, LangCode } from "@/lib/types";
 import { UIStrings, localizeRecord } from "@/lib/i18n";
 
-const DEFAULT_FB_PROFILE_URL =
-  "https://www.facebook.com/search/top/?q=%D0%94%D0%B8%D0%B4%D0%B0%D1%80%20%D0%90%D0%BC%D0%B0%D0%BD%D1%82%D0%B0%D0%B9";
+const DEFAULT_FB_PROFILE_URL = "https://www.facebook.com/profile.php?id=61571858052282";
+
+function getSafeFacebookUrl(url?: string | null): string {
+  if (!url || !url.trim() || url.includes("facebook.com/search/")) {
+    return DEFAULT_FB_PROFILE_URL;
+  }
+  return url;
+}
 
 function FacebookIcon({ className = "w-4 h-4" }: { className?: string }) {
   return (
@@ -37,9 +43,18 @@ function isEmbeddableFacebookPostUrl(url: string): boolean {
 
 function resolveProfileUrl(posts: FacebookPostItem[]): string {
   for (const post of posts) {
+    const safeUrl = getSafeFacebookUrl(post.post_url);
+    if (safeUrl === DEFAULT_FB_PROFILE_URL) continue;
     try {
-      const parsed = new URL(post.post_url);
+      const parsed = new URL(safeUrl);
       if (parsed.protocol === "https:" && parsed.hostname.toLowerCase().endsWith("facebook.com")) {
+        if (parsed.pathname === "/profile.php" && parsed.searchParams.get("id")) {
+          return `https://www.facebook.com/profile.php?id=${parsed.searchParams.get("id")}`;
+        }
+        const peopleMatch = parsed.pathname.match(/^\/people\/[^/]+\/(?:\d+|pfbid[^/]+)\/?/i);
+        if (peopleMatch) {
+          return `https://www.facebook.com${peopleMatch[0]}`;
+        }
         const match = parsed.pathname.match(/^\/([^/?#]+)\/(?:posts|videos|photos)\b/i);
         if (match && match[1] && !["share", "watch", "groups"].includes(match[1].toLowerCase())) {
           return `https://www.facebook.com/${match[1]}`;
@@ -155,7 +170,8 @@ export default function FacebookPostsSection({
             const isExpanded = !!expandedIds[post.id];
             const displayedContent =
               isLong && !isExpanded ? `${content.slice(0, 280).trimEnd()}…` : content;
-            const canEmbed = isEmbeddableFacebookPostUrl(post.post_url);
+            const safePostUrl = getSafeFacebookUrl(post.post_url);
+            const canEmbed = isEmbeddableFacebookPostUrl(safePostUrl);
             const isEmbedOpen = !!embedIds[post.id];
             const topicLabel =
               ui.fbTopics[(post.topic as keyof UIStrings["fbTopics"]) || "adebiet"] ||
@@ -236,7 +252,7 @@ export default function FacebookPostsSection({
                       <iframe
                         title={title || `Facebook post ${post.id}`}
                         src={`https://www.facebook.com/plugins/post.php?href=${encodeURIComponent(
-                          post.post_url
+                          safePostUrl
                         )}&show_text=true&width=500`}
                         className="w-full min-h-[380px] border-0"
                         loading="lazy"
@@ -271,7 +287,7 @@ export default function FacebookPostsSection({
                       </button>
                     )}
                     <a
-                      href={post.post_url}
+                      href={safePostUrl}
                       target="_blank"
                       rel="noreferrer"
                       className="inline-flex items-center gap-1.5 font-semibold text-[#1877F2] hover:underline"

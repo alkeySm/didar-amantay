@@ -218,7 +218,7 @@ class FacebookPostBase(BaseModel):
     topic: str = Field(default="adebiet", max_length=64)
     published_date: str = Field(default="2026", max_length=64)
     post_url: str = Field(
-        default="https://www.facebook.com/search/top/?q=%D0%94%D0%B8%D0%B4%D0%B0%D1%80%20%D0%90%D0%BC%D0%B0%D0%BD%D1%82%D0%B0%D0%B9",
+        default="https://www.facebook.com/profile.php?id=61571858052282",
         max_length=500,
     )
     image_url: Optional[str] = Field(default=None, max_length=500)

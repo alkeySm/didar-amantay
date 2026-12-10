@@ -62,8 +62,7 @@ const EMPTY_BOOK_FORM = {
   description_en: "",
 };
 
-const DEFAULT_FB_URL =
-  "https://www.facebook.com/search/top/?q=%D0%94%D0%B8%D0%B4%D0%B0%D1%80%20%D0%90%D0%BC%D0%B0%D0%BD%D1%82%D0%B0%D0%B9";
+const DEFAULT_FB_URL = "https://www.facebook.com/profile.php?id=61571858052282";
 
 const EMPTY_FB_FORM = {
   title_kk: "",
